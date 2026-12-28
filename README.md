@@ -9,6 +9,17 @@ There are two ways in, both backed by the same SQLite database and data director
 
 Both can run at the same time. When Claude changes something through MCP, an open page shows an "out of date" banner within a few seconds; click Refresh to load the changes (the page never reloads by itself, so nothing you're typing is lost). The Linear integration only reads, with one exception: you can create a Linear issue from a todo in the web app.
 
+## All workflows
+
+What you can do with Claude once the [MCP server](#connect-claude-code) and the [skills](claude/README.md) are installed:
+
+- **What needs my attention** (`/what-needs-my-attention`): checks your Slack DMs, @mentions and threads, and puts the ones waiting on you on the dashboard. Run by hand, it also turns Outlook emails that need action into todos. Its optional job runs it hourly on weekdays, Slack only.
+- **Sync todos with Slack** (`/sync-todos`): keeps your open todos and a Slack List in step, both ways. Its optional job runs it every 30 minutes on weekdays.
+- **Stand-up summary** (`/standup-summary`): what you did since the last stand-up, from Linear, git commits, pull requests and your Slack messages.
+- **What's on my plate**: ask for your todos across projects, or for background on a project from its notes, files and links.
+- **Keep it up to date**: ask Claude to add, re-prioritise, tick off or move todos, or to save meeting notes and transcripts to a project.
+- **Snapshots**: ask Claude to save a summary of what you worked on over a period; it links to the saved snapshot in the web app.
+
 ## Using the web app
 
 - **Dashboard** (`/`): every todo on every project, grouped by priority (High, Medium, Low) with counts at the top and completed todos in a collapsed Done section. Above them, "Needs you in Slack" lists the Slack threads that need you (see [Slack threads](#slack-threads)). Click project chips to filter to one or more projects; the filter is in the URL (`/?project=<id>&project=<id>`), so it can be bookmarked. Add todos to any project from the bar above the list.
