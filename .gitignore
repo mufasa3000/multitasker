@@ -1,0 +1,24 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local user data (never commit real project content)
+data/
+.data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# OS
+.DS_Store

@@ -1,0 +1,35 @@
+{
+  "name": "multitasker",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "serve": "bun src/cli/serve.ts",
+    "mcp": "bun src/cli/mcp.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "bun test",
+    "check": "bun run typecheck && bun run lint && bun run format:check && bun test"
+  },
+  "dependencies": {
+    "@linear/sdk": "103.0.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "hono": "4.13.19",
+    "htmx.org": "2.0.11",
+    "marked": "18.2.1",
+    "unpdf": "2.2.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/bun": "1.4.5",
+    "eslint": "10.15.0",
+    "eslint-config-prettier": "10.1.8",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0"
+  }
+}
