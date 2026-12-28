@@ -99,7 +99,7 @@ function CheckStatus({ lastCheckAt }: { lastCheckAt: string | null }) {
           Checked <time datetime={lastCheckAt}>{timeLabel(new Date(lastCheckAt))}</time>
         </>
       )}{" "}
-      · run <code>/slack-attention</code> in Claude Code to check
+      · run <code>/what-needs-my-attention</code> in Claude Code to check
     </p>
   );
 }

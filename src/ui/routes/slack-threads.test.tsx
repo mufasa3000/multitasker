@@ -52,7 +52,7 @@ describe("the dashboard's Slack panel", () => {
     const { h } = setup();
     const html = await (await h.get("/")).text();
     expect(html).toContain("Slack hasn&#39;t been checked yet");
-    expect(html).toContain("<code>/slack-attention</code>");
+    expect(html).toContain("<code>/what-needs-my-attention</code>");
   });
 
   test("lists open threads by priority with links to Slack; low priority is collapsed; done is hidden", async () => {
