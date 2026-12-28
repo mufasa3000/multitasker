@@ -154,6 +154,47 @@ function IssueState({ issue }: { issue: TodoLinearIssue }) {
   }
 }
 
+/** A chain-link icon, drawn in the text colour. */
+function LinkIcon() {
+  return (
+    <svg
+      class="icon"
+      viewBox="0 0 24 24"
+      width="14"
+      height="14"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </svg>
+  );
+}
+
+/** A todo's Linear issue in its edit form: a link icon and `ABC-123 · Title`, linked to the issue (new tab). */
+export function LinearIssueLink({ issue }: { issue: TodoLinearIssue }) {
+  const title = issue.snapshot?.title;
+  const text = title === undefined ? issue.identifier : `${issue.identifier} · ${title}`;
+  const href = issueHref(issue);
+  const content = (
+    <>
+      <LinkIcon />
+      <span>{text}</span>
+    </>
+  );
+  return href === null ? (
+    <span class="linear-link">{content}</span>
+  ) : (
+    <a class="linear-link" href={href} target="_blank" rel="noopener noreferrer">
+      {content}
+    </a>
+  );
+}
+
 /**
  * A todo's Linear issue: `ABC-123 · In Progress · Assignee` linked to the issue (new tab), then
  * "stale — reason", "couldn't load — reason" or "Linear not configured" when not fresh.

@@ -3,6 +3,7 @@
  * It keeps keyboard flow and context across htmx swaps:
  * - `details[data-remember-open]` that were open before a swap are reopened after it;
  * - an element marked `data-focus` in swapped content receives focus (htmx 2 ignores autofocus);
+ * - opening a `details[data-focus-on-open]` focuses its first field (its summary hides when open);
  * - pressing "n" outside a text field focuses the add-todo field.
  */
 export const APP_SCRIPT = `(() => {
@@ -21,6 +22,13 @@ export const APP_SCRIPT = `(() => {
       target.focus();
     }
   });
+  // "toggle" doesn't bubble, so listen in the capture phase.
+  document.addEventListener("toggle", (event) => {
+    const el = event.target;
+    if (el instanceof HTMLDetailsElement && el.open && el.matches("[data-focus-on-open]")) {
+      el.querySelector("input, textarea, select")?.focus();
+    }
+  }, true);
   document.addEventListener("keydown", (event) => {
     if (event.key !== "n" || event.metaKey || event.ctrlKey || event.altKey) return;
     const active = document.activeElement;

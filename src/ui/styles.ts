@@ -259,6 +259,16 @@ select.priority:hover { border-color: currentColor; }
   font-weight: 600; font-variant-numeric: tabular-nums; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 a.linear-chip:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+.field-label { display: block; margin: 0.5rem 0 0.25rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+/* The edit form's Linear issue: the link and "Edit" on one line; once opened, the URL field takes the next line. */
+.linear-field { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; min-height: 2.25rem; }
+.linear-link { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 0; max-width: 100%; }
+.linear-link > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.linear-link > .icon { flex: none; }
+.linear-url-edit > summary { padding: 0.15rem 0.6rem; font-size: 0.8rem; }
+.linear-url-edit[open] { flex-basis: 100%; }
+.linear-url-edit[open] > summary { display: none; }
+.linear-url-edit > label { margin: 0; }
 .linear-state { color: var(--muted); font-style: italic; }
 .linear-state.error { color: var(--danger); }
 .linear-fetch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }

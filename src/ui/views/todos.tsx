@@ -1,9 +1,9 @@
 import { PRIORITY_LABELS, TODO_PRIORITIES, summarizeTodos } from "../../domain/todo-priority.ts";
-import type { Project, Todo, TodoPriority } from "../../domain/types.ts";
+import type { Project, Todo, TodoLinearIssue, TodoPriority } from "../../domain/types.ts";
 import { LIMITS } from "../../domain/validation.ts";
 import type { FormState } from "../form.ts";
 import { FormError } from "./form-error.tsx";
-import { LinearIssueChip } from "./linear.tsx";
+import { LinearIssueChip, LinearIssueLink } from "./linear.tsx";
 import { hueStyle } from "./project-colors.ts";
 
 /**
@@ -250,6 +250,7 @@ export function TodoItem({
             <TodoFields
               title={edit?.values.title ?? todo.title}
               details={edit?.values.details ?? todo.details ?? ""}
+              issue={todo.linearIssue}
               linearUrl={edit?.values.linear_url ?? todo.linearIssue?.url ?? ""}
               projectId={edit?.values.project_id ?? todo.projectId}
               projects={projects}
@@ -295,12 +296,14 @@ export function TodoItem({
 function TodoFields({
   title,
   details,
+  issue,
   linearUrl,
   projectId,
   projects,
 }: {
   title: string;
   details: string;
+  issue: TodoLinearIssue | null;
   linearUrl: string;
   projectId: string;
   projects: readonly ProjectOption[];
@@ -318,17 +321,7 @@ function TodoFields({
         </textarea>
       </label>
       <div class="edit-row">
-        <label>
-          Linear issue URL
-          <input
-            type="text"
-            name="linear_url"
-            value={linearUrl}
-            maxlength={LIMITS.linkUrlMax}
-            inputmode="url"
-            placeholder="https://linear.app/…/issue/ABC-123"
-          />
-        </label>
+        <LinearField issue={issue} value={linearUrl} />
         <label>
           Project
           <select name="project_id">
@@ -341,5 +334,39 @@ function TodoFields({
         </label>
       </div>
     </>
+  );
+}
+
+/**
+ * The "Linear issue URL" field. With an issue attached it shows the issue as a link, and the field
+ * opens behind "Edit": open from the start when a rejected edit typed another URL. The closed
+ * field is still submitted, so saving keeps the issue.
+ */
+function LinearField({ issue, value }: { issue: TodoLinearIssue | null; value: string }) {
+  const field = (
+    <label>
+      Linear issue URL
+      <input
+        type="text"
+        name="linear_url"
+        value={value}
+        maxlength={LIMITS.linkUrlMax}
+        inputmode="url"
+        placeholder="https://linear.app/…/issue/ABC-123"
+      />
+    </label>
+  );
+  if (issue === null) return field;
+  return (
+    <div>
+      <span class="field-label">Linear issue</span>
+      <div class="linear-field">
+        <LinearIssueLink issue={issue} />
+        <details class="linear-url-edit" open={value !== issue.url} data-focus-on-open>
+          <summary class="btn">Edit</summary>
+          {field}
+        </details>
+      </div>
+    </div>
   );
 }

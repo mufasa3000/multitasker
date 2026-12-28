@@ -426,6 +426,38 @@ describe("edit todo: Linear issue and project (POST /todos/:id)", () => {
     expect(select).toContain(`<option value="${projectId}" selected="">Project</option>`);
   });
 
+  test("with an issue attached, the edit form shows it as a link and the URL field behind Edit", async () => {
+    const { h, projectId, todo } = setupLinear();
+    const linearField = async () =>
+      /<div class="edit-row">[\s\S]*?<label>\s*Project/.exec(
+        itemOf(await (await h.get(`/projects/${projectId}`)).text(), todo.id),
+      )?.[0] ?? "";
+
+    const unattached = await linearField();
+    expect(unattached).toStartWith('<div class="edit-row"><label>Linear issue URL<input');
+    expect(unattached).not.toContain("linear-link");
+
+    await h.services.todos.attachIssue(todo.id, issueUrl("ABC-1"));
+    const attached = await linearField();
+    expect(attached).toMatch(
+      /<a class="linear-link" href="https:\/\/linear\.app\/acme\/issue\/ABC-1[^"]*" target="_blank" rel="noopener noreferrer"><svg class="icon"[\s\S]*?<span>ABC-1 · First issue<\/span><\/a>/,
+    );
+    expect(attached).toMatch(
+      new RegExp(
+        `<details class="linear-url-edit" data-focus-on-open="true"><summary class="btn">Edit</summary><label>Linear issue URL<input type="text" name="linear_url" value="${issueUrl("ABC-1")}"`,
+      ),
+    );
+  });
+
+  test("a rejected edit that typed another URL comes back with the URL field open", async () => {
+    const { h, todo, edit } = setupLinear();
+    await h.services.todos.attachIssue(todo.id, issueUrl("ABC-1"));
+    const url = "https://linear.app/acme/project/roadmap-abc123";
+    const fragment = await (await edit({ linear_url: url })).text();
+    expect(fragment).toContain('<details class="linear-url-edit" open=""');
+    expect(fragment).toContain(`value="${url}"`);
+  });
+
   test("pasting an issue URL attaches it; the list comes back with the chip", async () => {
     const { h, projectId, todo, edit } = setupLinear();
     const res = await edit({ linear_url: issueUrl("ABC-1") });
