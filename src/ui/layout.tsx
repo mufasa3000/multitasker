@@ -168,6 +168,12 @@ export function Layout({ title, nav, children }: PropsWithChildren<{ title: stri
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <meta name="color-scheme" content="light dark" />
           <title>{title} · Multitasker</title>
+          <link rel="icon" type="image/png" href="/static/icons/favicon.png" />
+          <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
+          <link rel="manifest" href="/manifest.webmanifest" />
+          {/* An installed app's title bar takes the page background. */}
+          <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+          <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
           <meta name="htmx-config" content={HTMX_CONFIG} />
           <style>{raw(STYLES)}</style>
           <script src="/static/htmx.min.js"></script>

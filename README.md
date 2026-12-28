@@ -89,6 +89,8 @@ bun run serve
 
 Then open http://127.0.0.1:4310. The startup line shows the URL and whether Linear is configured. The key itself is never printed.
 
+**Add it to the Dock**: with the app open in Chrome, choose ⋮ → Cast, save, and share → Install page as app, then right-click its Dock icon and choose Options → Keep in Dock. In Safari, choose File → Add to Dock. Either way it opens in its own window with the app icon. The icons are rendered from `src/ui/assets/icon.svg`; after editing it, run `scripts/render-icons.sh` (macOS) to render them again.
+
 ## Checks
 
 ```sh

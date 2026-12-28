@@ -10,6 +10,7 @@ import type { AppServices } from "../services/types.ts";
 import { Layout } from "./layout.tsx";
 import { LIVE_UPDATES_SCRIPT } from "./live-updates-script.ts";
 import { isHtmxRequest } from "./render.ts";
+import { registerAppIconRoutes } from "./routes/app-icons.ts";
 import { registerChangeRoutes } from "./routes/changes.ts";
 import { registerDashboardRoutes } from "./routes/dashboard.tsx";
 import { registerFileRoutes } from "./routes/files.tsx";
@@ -41,6 +42,7 @@ const ROUTE_MODULES: RouteModule[] = [
   registerSlackThreadRoutes,
   registerSettingsRoutes,
   registerChangeRoutes,
+  registerAppIconRoutes,
 ];
 
 const STATUS_BY_CODE: Record<DomainErrorCode, ContentfulStatusCode> = {
